@@ -57,7 +57,8 @@ textarea{resize:vertical;display:block}
 .in .btn{margin-top:auto;width:100%}
 .tools{display:flex;gap:22px}
 .miss{color:#a3310b;font-weight:600}
-.add{display:grid;place-items:center;align-content:center;gap:6px;min-height:270px;border:2.5px dashed #a8707d;border-radius:12px;background:none;color:var(--wine);font:600 16px Alexandria,Tahoma,sans-serif;cursor:pointer}
+.add{display:grid;place-items:center;align-content:center;gap:6px;min-height:290px;padding:0;border:2.5px dashed #a8707d;border-radius:12px;background:none;color:var(--wine);font:600 16px Alexandria,Tahoma,sans-serif;cursor:pointer}
+.add .btn{width:calc(100% - 36px);margin-top:22px}
 .add b{font-size:84px;line-height:1;font-weight:300}
 .add:hover{background:#fff;border-color:var(--wine)}
 

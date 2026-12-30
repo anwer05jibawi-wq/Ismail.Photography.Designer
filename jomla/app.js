@@ -1,5 +1,5 @@
 'use strict';
-const WA = '213667781547', SLOTS = 10, MAX_VIDEO = 24e6; // GitHub يرفض رفع ملف أكبر من 25 ميغابايت عبر المتصفح
+const WA = '213667781547', SLOTS = 100, MAX_VIDEO = 24e6; // GitHub يرفض رفع ملف أكبر من 25 ميغابايت عبر المتصفح
 const $ = id => document.getElementById(id);
 const published = window.STORE || {version: 0, posts: []};
 let draft = null, editing = null, pendingImg = '', pendingVideo = '', buying = null;
@@ -85,7 +85,8 @@ function render() {
   $('empty').textContent = q ? 'لا توجد سلعة بهذا الاسم. جرّب كلمة أخرى.' : 'السلع قيد الإضافة. اتصل بنا على 0667781547 لمعرفة المتوفر اليوم.';
   $('grid').replaceChildren(...shown.map(p => card(p, admin)));
   if (admin && !q) for (let i = 0; i < SLOTS; i++) {
-    const a = el('button', 'add'); a.append(el('b', '', '+'), el('span', '', 'إضافة منشور أو فيديو'));
+    const a = el('button', 'add'); a.append(el('b', '', '+'), el('span', '', 'إضافة منشور أو صورة أو فيديو'));
+    const buy = el('span', 'btn', 'اشترِ الآن'); buy.setAttribute('aria-hidden', 'true'); a.append(buy); // معاينة: الزر يعمل بعد حفظ المنشور
     a.onclick = () => openEdit(null); $('grid').append(a);
   }
   // زر «اقرأ الوصف» يظهر فقط عندما يكون النص مقصوصًا
@@ -93,11 +94,12 @@ function render() {
 }
 
 function toJpeg(src, w, h) {
-  const k = Math.min(1, 900 / Math.max(w, h)), c = el('canvas');
+  const k = Math.min(1, 800 / Math.max(w, h)), c = el('canvas');
   c.width = Math.round(w * k); c.height = Math.round(h * k);
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
   g.drawImage(src, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', .78);
+  const webp = c.toDataURL('image/webp', .75); // سفاري لا يدعم ترميز WebP ويعيد PNG كبيرًا
+  return webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', .75);
 }
 // لقطة من الفيديو تُستعمل غلافًا؛ إن تعذّرت يبقى الفيديو بلا غلاف
 function frame(url) {
@@ -172,6 +174,7 @@ $('export').onclick = () => {
     return {...p, video: name};
   });
   files.unshift(['posts.js', new Blob(['window.STORE = ' + JSON.stringify({...draft, posts}) + ';\n'], {type: 'text/javascript'})]);
+  if (files[0][1].size > MAX_VIDEO) return alert('ملف المنشورات أكبر مما يقبله GitHub. احذف بعض المنشورات القديمة ثم أعد المحاولة.');
   // مهلة بين الملفات لأن المتصفح يتجاهل التنزيلات المتزامنة
   files.forEach(([name, blob], i) => setTimeout(() => {
     const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
