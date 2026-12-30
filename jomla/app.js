@@ -1,8 +1,8 @@
 'use strict';
-const WA = '213667781547', SLOTS = 10;
+const WA = '213667781547', SLOTS = 10, MAX_VIDEO = 24e6; // GitHub يرفض رفع ملف أكبر من 25 ميغابايت عبر المتصفح
 const $ = id => document.getElementById(id);
 const published = window.STORE || {version: 0, posts: []};
-let draft = null, editing = null, pendingImg = '', buying = null;
+let draft = null, editing = null, pendingImg = '', pendingVideo = '', buying = null;
 const isAdmin = () => location.hash === '#admin';
 const list = () => isAdmin() && draft ? draft.posts : published.posts;
 const nameOf = p => p.title || (p.desc || '').split('\n')[0].slice(0, 90) || 'سلعة بدون عنوان';
@@ -35,10 +35,18 @@ async function commit(posts) {
   render();
 }
 
+// الفيديو المضاف حديثًا يُحفظ كملف (Blob) في المسودة، والمنشور يُحفظ كمسار
+const urls = new WeakMap();
+function videoSrc(v) {
+  if (typeof v === 'string') return v;
+  if (!urls.has(v)) urls.set(v, URL.createObjectURL(v));
+  return urls.get(v);
+}
+
 function card(p, admin) {
   const c = el('article', 'card');
   if (p.video) {
-    const v = el('video'); v.src = p.video; v.poster = p.img; v.controls = true; v.preload = 'none'; v.playsInline = true;
+    const v = el('video'); v.src = videoSrc(p.video); if (p.img) v.poster = p.img; v.controls = true; v.preload = 'none'; v.playsInline = true;
     v.setAttribute('aria-label', 'فيديو: ' + nameOf(p)); c.append(v);
   } else if (p.img) {
     const i = el('img'); i.src = p.img; i.alt = nameOf(p); i.loading = 'lazy'; c.append(i);
@@ -71,52 +79,74 @@ function render() {
   const shown = all.filter(p => [p.title, p.desc, p.price].join(' ').toLowerCase().includes(q));
   $('admin').hidden = !admin;
   $('searchBox').hidden = !all.length;
-  $('status').textContent = `عدد المنشورات: ${all.length}. التغييرات محفوظة على هذا الجهاز فقط، ولا يراها الزبائن حتى تنزّل ملف النشر وترفعه مكان posts.js.`;
+  $('status').textContent = `عدد المنشورات: ${all.length}. التغييرات محفوظة على هذا الجهاز فقط، ولا يراها الزبائن حتى تنزّل ملفات النشر وترفعها كلها إلى مجلد jomla.`;
   $('export').disabled = !all.length;
   $('empty').hidden = !!shown.length || (admin && !q);
   $('empty').textContent = q ? 'لا توجد سلعة بهذا الاسم. جرّب كلمة أخرى.' : 'السلع قيد الإضافة. اتصل بنا على 0667781547 لمعرفة المتوفر اليوم.';
   $('grid').replaceChildren(...shown.map(p => card(p, admin)));
   if (admin && !q) for (let i = 0; i < SLOTS; i++) {
-    const a = el('button', 'add'); a.append(el('b', '', '+'), el('span', '', 'إضافة منشور'));
+    const a = el('button', 'add'); a.append(el('b', '', '+'), el('span', '', 'إضافة منشور أو فيديو'));
     a.onclick = () => openEdit(null); $('grid').append(a);
   }
   // زر «اقرأ الوصف» يظهر فقط عندما يكون النص مقصوصًا
   for (const d of document.querySelectorAll('.desc')) d.nextSibling.hidden = d.scrollHeight <= d.clientHeight + 1;
 }
 
-async function shrink(file) {
+function toJpeg(src, w, h) {
+  const k = Math.min(1, 900 / Math.max(w, h)), c = el('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .78);
+}
+// لقطة من الفيديو تُستعمل غلافًا؛ إن تعذّرت يبقى الفيديو بلا غلاف
+function frame(url) {
+  return new Promise(ok => {
+    const v = el('video'), t = setTimeout(() => ok(''), 8000), done = s => { clearTimeout(t); ok(s); };
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 2); };
+    v.onseeked = () => { try { done(toJpeg(v, v.videoWidth, v.videoHeight)); } catch { done(''); } };
+    v.onerror = () => done('');
+    v.src = url; v.load();
+  });
+}
+// يعيد {img, video}، ويرمي رسالة عربية إن لم يصلح الملف
+async function readMedia(file) {
   const url = URL.createObjectURL(file);
   try {
-    const i = new Image(); i.src = url; await i.decode();
-    const k = Math.min(1, 900 / Math.max(i.naturalWidth, i.naturalHeight)), c = el('canvas');
-    c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
-    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
-    g.drawImage(i, 0, 0, c.width, c.height);
-    return c.toDataURL('image/jpeg', .78);
+    if (file.type.startsWith('video/')) {
+      if (file.size > MAX_VIDEO) throw new Error('حجم الفيديو أكبر من 24 ميغابايت. اختر فيديو أقصر أو أقل جودة.');
+      return {img: await frame(url), video: file};
+    }
+    const i = new Image(); i.src = url;
+    try { await i.decode(); } catch { throw new Error('تعذّر فتح هذا الملف. اختر صورة JPG أو PNG، أو فيديو MP4.'); }
+    return {img: toJpeg(i, i.naturalWidth, i.naturalHeight), video: ''};
   } finally { URL.revokeObjectURL(url); }
 }
 const fail = () => alert('تعذّر الحفظ على هذا الجهاز. تأكد من وجود مساحة ومن أنك لست في وضع التصفح الخفي.');
 
-function preview(src) {
-  pendingImg = src || '';
-  $('prev').hidden = !src; if (src) $('prev').src = src;
-  $('dropT').textContent = src ? 'تغيير الصورة' : 'اختر صورة المنشور';
+function preview(img, video) {
+  pendingImg = img || ''; pendingVideo = video || '';
+  $('prev').hidden = !img; if (img) $('prev').src = img;
+  $('dropT').textContent = video ? 'تم اختيار الفيديو. اضغط للتغيير' : img ? 'تغيير الصورة' : 'اختر صورة أو فيديو';
 }
 function openEdit(p) {
   editing = p; const f = $('editF'); f.reset();
   $('editT').textContent = p ? 'تعديل المنشور' : 'منشور جديد';
   $('editErr').textContent = '';
   f.elements.title.value = p?.title || ''; f.elements.desc.value = p?.desc || ''; f.elements.price.value = p?.price || '';
-  preview(p?.img); $('edit').showModal();
+  preview(p?.img, p?.video); $('edit').showModal();
 }
 $('editF').elements.file.onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { preview(await shrink(f)); $('editErr').textContent = ''; }
-  catch { $('editErr').textContent = 'تعذّر فتح هذه الصورة. اختر صورة JPG أو PNG.'; }
+  $('editErr').textContent = ''; $('dropT').textContent = 'جارٍ تجهيز الملف…'; $('editSave').disabled = true;
+  try { const m = await readMedia(f); preview(m.img, m.video); }
+  catch (err) { preview(pendingImg, pendingVideo); $('editErr').textContent = err.message; }
+  finally { $('editSave').disabled = false; }
 };
 $('editF').onsubmit = async e => {
   e.preventDefault(); const f = e.target.elements;
-  const p = {...editing, id: editing?.id || crypto.randomUUID?.() || String(Date.now()), title: f.title.value.trim(), desc: f.desc.value.trim(), price: f.price.value.trim(), img: pendingImg};
+  const p = {...editing, id: editing?.id || crypto.randomUUID?.() || String(Date.now()), title: f.title.value.trim(), desc: f.desc.value.trim(), price: f.price.value.trim(), img: pendingImg, video: pendingVideo};
   try {
     await commit(editing ? draft.posts.map(o => o.id === p.id ? p : o) : [...draft.posts, p]);
     $('edit').close();
@@ -125,18 +155,28 @@ $('editF').onsubmit = async e => {
 $('bulk').onchange = async e => {
   const add = []; let bad = 0;
   for (const f of e.target.files) {
-    try { add.push({id: Date.now() + '-' + add.length, title: '', desc: '', price: '', img: await shrink(f)}); } catch { bad++; }
+    try { add.push({id: Date.now() + '-' + add.length, title: '', desc: '', price: '', ...await readMedia(f)}); } catch { bad++; }
   }
   e.target.value = '';
   if (add.length) await commit([...draft.posts, ...add]).catch(fail);
-  if (bad) alert(`تعذّر فتح ${bad} من الصور.`);
+  if (bad) alert(`تعذّرت إضافة ${bad} من الملفات. الفيديو يجب ألا يتجاوز 24 ميغابايت.`);
 };
 $('export').onclick = () => {
   const missing = draft.posts.filter(p => !p.desc).length;
   if (missing && !confirm(`${missing} من المنشورات بدون وصف. هل تريد المتابعة؟`)) return;
-  const a = el('a');
-  a.href = URL.createObjectURL(new Blob(['window.STORE = ' + JSON.stringify(draft) + ';\n'], {type: 'text/javascript'}));
-  a.download = 'posts.js'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  const files = [];
+  const posts = draft.posts.map(p => {
+    if (!(p.video instanceof Blob)) return p;
+    const ext = (p.video.name || '').match(/\.(\w{2,4})$/)?.[1].toLowerCase() || 'mp4', name = `video-${p.id}.${ext}`;
+    files.push([name, p.video]);
+    return {...p, video: name};
+  });
+  files.unshift(['posts.js', new Blob(['window.STORE = ' + JSON.stringify({...draft, posts}) + ';\n'], {type: 'text/javascript'})]);
+  // مهلة بين الملفات لأن المتصفح يتجاهل التنزيلات المتزامنة
+  files.forEach(([name, blob], i) => setTimeout(() => {
+    const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }, i * 700));
 };
 $('buyF').onsubmit = e => {
   e.preventDefault(); const f = new FormData(e.target);
