@@ -1,0 +1,9 @@
+@import url(fonts.css);
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;direction:rtl}
+.sc{position:absolute;inset:0;overflow:hidden;display:none}
+.a{position:absolute}.c{text-align:center}.ltr{direction:ltr;unicode-bidi:isolate}
+.f{position:absolute;inset:0}
+.img{background-size:cover;background-position:center}
+svg{display:block;overflow:visible}

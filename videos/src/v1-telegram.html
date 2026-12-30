@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar"><meta charset="utf-8"><link rel="stylesheet" href="lib.css"><style>
+#stage{font-family:Baloo;font-weight:800;background:#E8F4FC;color:#10324A}
+.bub{position:absolute;padding:30px 56px 34px;border-radius:64px;font-size:88px;line-height:1.25;white-space:nowrap}
+.in{background:#fff;left:60px;border-bottom-left-radius:14px;transform-origin:0 100%}
+.ou{background:#2AABEE;color:#fff;right:60px;border-bottom-right-radius:14px;transform-origin:100% 100%}
+.dot{display:inline-block;width:30px;height:30px;border-radius:50%;background:#2AABEE;margin:0 9px}
+.big{font-size:210px;line-height:1.1;left:0;right:0;text-align:center}
+.card{left:130px;top:250px;width:820px;height:1010px;border-radius:70px;overflow:hidden}
+.num{left:80px;top:190px;width:170px;height:170px;border-radius:50%;background:#fff;font-size:120px;line-height:178px;text-align:center}
+.sub{font-weight:600;font-size:62px;left:0;right:0;text-align:center}
+.m{position:absolute;border-radius:34px;font-size:40px;padding:16px 28px}
+.pill{left:90px;right:90px;border-radius:90px;height:180px;display:flex;align-items:center;justify-content:center;gap:28px}
+</style><body><div id="stage">
+<div class="f" id="pat" style="inset:-200px"></div>
+<div class="sc" id="a"><div class="f" id="acam">
+ <div class="bub in" id="b1" style="top:400px">واش حاب تتعلّم<br>التصوير؟</div>
+ <div class="bub ou" id="b2" style="top:750px">إيه! منين نبدا؟</div>
+ <div class="bub in" id="b3" style="top:970px"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+ <div class="bub in" id="b4" style="top:970px;font-size:150px;padding:40px 60px 50px">من تيليغرام!</div>
+</div></div>
+<div class="sc" id="b" style="background:#2AABEE;color:#fff">
+ <div class="a" id="rays" style="left:-560px;top:-420px;width:2200px;height:2200px;border-radius:50%;background:repeating-conic-gradient(#37b4f4 0 10deg,#2AABEE 10deg 20deg)"></div>
+ <div class="a" id="ring" style="left:130px;top:250px;width:820px;height:820px;border-radius:50%;border:16px dashed #FFD23F"></div>
+ <div class="a img" id="me" style="left:185px;top:305px;width:710px;height:710px;border-radius:50%;background-image:url(../../images/about.webp);background-position:50% 62%"></div>
+ <div class="a big" id="t1" style="top:1080px;font-size:190px">دورة التصوير</div>
+ <div class="a" id="t2" style="top:1330px;left:140px;right:140px;background:#FFD23F;color:#10324A;border-radius:60px;text-align:center;font-size:88px;padding:8px 0 14px">أونلاين عبر تيليغرام</div>
+</div>
+<div class="sc" id="l1" style="background:#FFD23F"><div class="a card" style="background:#1a1306"><div class="f img" id="li" style="background-image:url(../../images/studio.webp);background-position:50% 20%"></div><div class="f" id="beam"></div></div>
+ <div class="a" id="sw" style="right:190px;top:1140px;width:190px;height:104px;border-radius:60px"><i class="a" id="kn" style="width:84px;height:84px;top:10px;left:10px;border-radius:50%;background:#fff"></i></div>
+ <div class="a num">1</div><div class="a big w" style="top:1290px">الإضاءة</div><div class="a sub s" style="top:1540px">الضوء هو اللي يصنع الصورة</div></div>
+<div class="sc" id="l2" style="background:#12B99A;color:#fff"><div class="a card"><div class="f img" id="co" style="inset:-160px;background-image:url(../../images/sunset.webp);background-position:50% 0"></div>
+ <svg class="f" viewBox="0 0 820 1010" id="thirds" stroke="#fff" stroke-width="7"><path pathLength="1" d="M273 0V1010"/><path pathLength="1" d="M547 0V1010"/><path pathLength="1" d="M0 337H820"/><path pathLength="1" d="M0 673H820"/></svg>
+ <i class="a" id="pt" style="left:487px;top:277px;width:120px;height:120px;border-radius:50%;border:12px solid #FFD23F"></i></div>
+ <div class="a num" style="color:#12B99A">2</div><div class="a big w" style="top:1290px">التكوين</div><div class="a sub s" style="top:1540px">وين تحط الموضوع في الكادر</div></div>
+<div class="sc" id="l3" style="background:#FF6B57;color:#fff"><div class="a card"><div class="f img" id="fo" style="inset:-60px;background-image:url(../../images/ladybug.webp);background-position:50% 45%"></div>
+ <svg class="a" id="br" style="left:270px;top:340px" width="280" height="280" fill="none" stroke-width="10" stroke-linecap="round"><path d="M5 70V5H70M210 5H275V70M275 210V275H210M70 275H5V210"/></svg>
+ <div class="a ltr" style="left:0;right:0;bottom:0;height:150px;background:#0009;display:flex;justify-content:space-around;align-items:center;font-size:62px"><span id="v1"></span><span id="v2"></span><span id="v3"></span></div></div>
+ <div class="a num" style="color:#FF6B57">3</div><div class="a big w" style="top:1290px;font-size:170px">ضبط الكاميرا</div><div class="a sub s" style="top:1540px">الفتحة، السرعة و ISO</div></div>
+<div class="sc" id="d" style="background:#D5ECFA"><div class="a big" id="d1" style="top:200px;font-size:150px">تتعلّم من هاتفك</div>
+ <div class="a" id="ph" style="left:200px;top:480px;width:680px;height:1180px;border-radius:90px;background:#10324A;padding:22px;box-shadow:0 60px 90px #10324a44"><div style="position:relative;width:100%;height:100%;border-radius:70px;background:#BFE1F5;overflow:hidden">
+  <div class="a" style="inset:0 0 auto;height:150px;background:#fff;z-index:3;display:flex;align-items:center;gap:22px;padding:0 40px;font-size:42px;line-height:1.2"><i class="img" style="width:96px;height:96px;border-radius:50%;background-image:url(../../images/about.webp);background-position:22% 42%;background-size:260%"></i>دورة التصوير<br></div>
+  <div id="th" class="f">
+   <div class="m" style="background:#fff;right:28px;top:190px">درس اليوم: الإضاءة</div>
+   <div class="m img" style="right:28px;top:300px;width:430px;height:430px;background-image:url(../../images/ginger.webp);border:12px solid #fff;background-position:50% 30%"></div>
+   <div class="m" style="background:#2AABEE;color:#fff;left:28px;top:765px">جرّبتها، وهذي صورتي</div>
+   <div class="m img" style="left:28px;top:875px;width:430px;height:430px;background-image:url(../../images/cat.webp);border:12px solid #2AABEE;background-position:50% 30%"></div>
+   <div class="m" id="vo" style="background:#fff;right:28px;top:1340px;width:480px;height:120px;display:flex;align-items:center;gap:8px"></div>
+   <div class="m" style="background:#fff;right:28px;top:1490px">ودرك جي للتطبيق!</div>
+  </div></div></div>
+ <div class="a" id="d2" style="right:60px;top:1440px;background:#FFD23F;border-radius:60px;font-size:92px;padding:14px 60px 22px">بتطبيق عملي</div></div>
+<div class="sc" id="e" style="background:#fff"><svg class="f" viewBox="0 0 1080 1920" fill="none"><path id="loop" d="M-60 1500C200 1250 1050 1150 900 640C800 330 420 420 520 640C600 800 860 560 780 330" stroke="#2AABEE" stroke-width="12" stroke-dasharray="4 34" stroke-linecap="round" opacity=".5"/></svg>
+ <div class="a" id="pl2" style="left:0;top:0;color:#2AABEE"></div>
+ <div class="a big" id="e1" style="top:700px;font-size:230px">سجّل الآن</div>
+ <div class="a sub" id="e2" style="top:970px;font-size:66px">دورة التصوير الفوتوغرافي أونلاين</div>
+ <div class="a pill" id="e3" style="top:1110px;background:#1FC15E;color:#fff"><b class="ltr" style="font-size:124px;line-height:1">0698575395</b><span id="wa"></span></div>
+ <div class="a pill ltr" id="e4" style="top:1320px;background:#E8F4FC;height:130px;font-size:52px;gap:22px"></div></div>
+<div class="a" id="plane" style="left:-230px;top:-230px;width:460px;color:#fff;filter:drop-shadow(0 26px 22px #10324a55)"></div>
+</div><script src="lib.js"></script><script>
+$('#pat').innerHTML=Array.from({length:70},(_,i)=>`<div class="a" style="left:${(i%7)*215+(Math.floor(i/7)%2)*100}px;top:${Math.floor(i/7)*235}px;transform:rotate(${rr(i,-30,30)}deg)">${ic(['cam','tg','ap'][i%3],90,'#b9dcf2')}</div>`).join('');
+$('#plane').innerHTML=IC.tg;$('#pl2').innerHTML=ic('tg',210);$('#wa').innerHTML=ic('wa',116);$('#e4').innerHTML=ic('fb',68,'#1877F2')+ic('tt',68,'#111')+'<span>ismail photography Designer</span>';
+$('#vo').innerHTML=`<i style="width:70px;height:70px;border-radius:50%;background:#2AABEE;flex:none"></i>`+Array.from({length:22},(_,i)=>`<i class="vb" style="width:9px;border-radius:9px;background:#2AABEE"></i>`).join('');
+const pop=(e,t,o={})=>S(e,{...o,s:spr(t*.55,2,.5),o:t<=0?0:1});
+const wipe=(u,x,y,e)=>S(e,{clip:u<1.1?`circle(${E.io(P(u,-.1,1))*2300}px at ${x}px ${y}px)`:'none'});
+const less=(u,e,n)=>{S(e.querySelector('.card'),{y:L(700,0,spr(u*.5,1.500,.55)),r:L(n%2?14:-14,n%2?1.500:-1.500,spr(u*.5,1.300,.5))});pop(e.querySelector('.num'),u-.7,{r:L(-90,0,spr((u-.7)*.5,1.500,.5))});S(e.querySelector('.w'),{y:L(160,0,spr((u-.6)*.55,1.800,.5)),s:L(.6,1,spr((u-.6)*.55,1.800,.5)),o:P(u,.55,.75)});S(e.querySelector('.s'),{y:L(60,0,E.q(P(u,1.300,2))),o:P(u,1.300,1.600)})};
+film({bpm:108,beats:42,hits:[[0,'pop'],[1.5,'pop'],[3,'tick'],[3.5,'tick'],[4,'pop',1.300],[6,'whoosh',1.200],[7,'pop'],[8,'pop'],[12,'whoosh'],[13.5,'click',1.500],[17,'whoosh'],[18.5,'tick'],[19,'tick'],[20,'pop'],[22,'whoosh'],[24,'beep'],[24.3,'beep'],[24.6,'shutter',1.400],[27,'whoosh'],[28,'pop'],[29,'pop'],[30,'pop'],[31,'pop'],[34,'whoosh',1.200],[35,'ding',1.200],[36,'pop'],[37,'pop']],scenes:{
+a:[0,7.1,(u,_,e)=>{pop('#b1',u+.55);pop('#b2',u-1.500);pop('#b3',u-2.800);if(u>=4)S('#b3',{o:0});pop('#b4',u-4);$$('.dot').forEach((d,i)=>S(d,{y:-18*Math.max(0,Math.sin(u*6-i*.9))}));S('#acam',{s:L(1,1.080,u/6),y:-40*E.io(P(u,3.500,4.500))})}],
+b:[6,13.1,(u,_,e)=>{wipe(u,L(120,600,P(u,0,.6)),L(1600,900,P(u,0,.6)),e);S('#rays',{r:u*7});S('#ring',{r:u*14,s:spr((u-.6)*.55,1.500,.5)});S('#me',{s:spr((u-.4)*.55,1.600,.5),r:L(-30,0,spr((u-.4)*.5,1.200,.5))});$('#me').style.backgroundSize=L(150,118,E.out(P(u,.4,6)))+'%';S('#t1',{y:L(200,0,spr((u-1)*.55,1.700,.5)),o:P(u,1,1.200)});pop('#t2',u-2,{r:L(8,-2,spr((u-2)*.5,1.500,.4))})}],
+l1:[12,18.1,(u,_,e)=>{wipe(u,540,1920,e);less(u,e,0);const p=E.out(P(u,1.500,2.300)),fl=u>1.500&&u<1.800?(Math.floor(u*20)%2?.5:1):1;S('#li',{s:L(1.150,1.030,u/6),f:`brightness(${L(.16,1.120,p)*fl}) saturate(${L(.3,1.100,p)})`});S('#beam',{o:p*fl*.55});$('#beam').style.background=`radial-gradient(circle at ${L(100,70,u/6)}% 0%,#ffe9a8,transparent 65%)`;$('#sw').style.background=u>1.500?'#23c552':'#6b6250';S('#kn',{x:86*spr((u-1.400)*.55,3,.6)})}],
+l2:[17,23.1,(u,_,e)=>{wipe(u,0,900,e);less(u,e,1);S('#co',{s:1.250,x:L(43,180,E.io(P(u,2.400,3.300))),y:L(198,30,E.io(P(u,2.400,3.300)))});$$('#thirds path').forEach((p,i)=>{p.style.strokeDasharray=1;p.style.strokeDashoffset=1-E.io(P(u,1.200+i*.2,1.900+i*.2));p.style.opacity=.85});S('#pt',{s:spr((u-3.200)*.55,2,.4)*(1+.08*Math.sin(u*6)),o:u>3.200?1:0})}],
+l3:[22,28.1,(u,_,e)=>{wipe(u,1080,900,e);less(u,e,0);const p=E.io(P(u,1.200,2.300)),fl=P(u,2.600,2.650)*(1-P(u,2.700,3.100));S('#fo',{s:L(1.300,1.120,p)+(u>2.600?.03*(u-2.600):0),f:`blur(${L(26,0,p)}px) brightness(${1+fl*1.500})`});S('#br',{s:L(1.600,1,E.out(P(u,1.200,2.200))),o:P(u,1,1.200)});$('#br').style.stroke=p>=1?'#5dff8a':'#fff';$('#v1').textContent='f/'+[16,11,8,5.600,4,2.800][Math.round(p*5)];$('#v2').textContent='1/'+[30,60,125,250,320,500][Math.round(p*5)];$('#v3').textContent='ISO '+[1600,800,400,200,200,100][Math.round(p*5)]}],
+d:[27,35.1,(u,_,e)=>{wipe(u,540,0,e);S('#d1',{y:L(-140,0,spr((u-.5)*.55,1.600,.5)),o:P(u,.4,.7)});const k=spr(u*.45,1.200,.6);S('#ph',{y:L(1300,0,k),r:L(20,L(-4,3,u/8),k),persp:1800,ry:L(-40,L(-14,14,E.io(u/8)),k)});const st=[1,1.600,2.500,3.200,4.200,5];$$('#th>.m').forEach((m,i)=>pop(m,u-st[i]));S('#th',{y:-[0,0,190,500,650,760].reduce((a,v,i,A)=>i?a+(v-A[i-1])*E.io(P(u,st[i]-.35,st[i]+.25)):0,0)*.93});$$('.vb').forEach((v,i)=>v.style.height=(18+54*Math.abs(Math.sin(i*1.700+u*5)*rnd(i+3)))+'px');pop('#d2',u-3,{r:-4})}],
+e:[34,43,(u,_,e)=>{wipe(u,840,1500,e);const p=$('#loop'),n=p.getTotalLength(),k=E.io(P(u,.6,3)),q=p.getPointAtLength(n*k),q2=p.getPointAtLength(Math.min(n,n*k+4)),q1=p.getPointAtLength(Math.max(0,n*k-4));S('#pl2',{x:q.x-105,y:q.y-105+(k>=1?14*Math.sin(u*2.500):0),r:Math.atan2(q2.y-q1.y,q2.x-q1.x)*57.3+45});$('#loop').style.clipPath='none';S('#e1',{s:spr((u-1)*.55,1.600,.45)*(1+.015*Math.sin(u*Math.PI*2)),o:u>1?1:0});S('#e2',{y:L(50,0,E.q(P(u,1.600,2.200))),o:P(u,1.600,2)});pop('#e3',u-2);if(u>4)$('#e3').style.transform+=` scale(${1+.03*Math.max(0,Math.sin(u*Math.PI))})`;pop('#e4',u-3)}]},
+all:u=>{S('#pat',{x:-u*5,y:-u*7});const p=E.io(P(u,5.500,7.200));S('#plane',{x:L(-300,1500,p),y:L(1900,500,p)-250*Math.sin(p*3.14),r:L(20,-5,p),s:L(.7,1.700,Math.sin(p*3.140)),o:u>5.400&&u<7.200?1:0})}});
+</script></body></html>
