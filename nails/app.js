@@ -49,7 +49,7 @@ function card(p, admin) {
     const v = el('video'); v.src = videoSrc(p.video); if (p.img) v.poster = p.img; v.controls = true; v.preload = 'none'; v.playsInline = true;
     v.setAttribute('aria-label', 'فيديو: ' + nameOf(p)); c.append(v);
   } else if (p.img) {
-    const i = el('img'); i.src = p.img; i.alt = nameOf(p); i.loading = 'lazy'; c.append(i);
+    const i = el('img'); i.src = p.img; i.alt = nameOf(p); i.loading = 'lazy'; i.onload = () => i.classList.toggle('wide', i.naturalWidth > i.naturalHeight * 1.1); c.append(i); // الصورة العريضة تظهر كاملة بلا قص
   } else c.append(el('div', 'noimg', 'بدون صورة'));
   const b = el('div', 'in');
   b.append(el('h3', '', nameOf(p)));

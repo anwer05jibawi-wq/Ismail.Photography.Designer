@@ -4,7 +4,7 @@ window.CONTACT = {
   phone: '213674751227',
   facebookName: 'Basmała Beauŧÿ Nails',
   facebookId: '61576732957821',
-  instagramName: 'Basmala Beauty Nails',
+  instagramName: 'Basmala.beauty',
   // اسم المستخدم في إنستغرام بدون @. ما دام فارغًا يظهر الاسم بدون رابط.
   instagram: ''
 };
