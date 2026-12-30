@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كل ما يخص الجملة</title>
+<meta name="description" content="كل ما يخص الجملة: تصفّح السلع واطلب بالجملة مباشرة. توصيل إلى كل الولايات مع كازي تور. الهاتف 0667781547.">
+<meta name="theme-color" content="#4b0f1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234b0f1e'/%3E%3Cpath d='M6 11l10-5 10 5v11l-10 5-10-5z' fill='%23ffb81c'/%3E%3Cpath d='M6 11l10 5 10-5M16 16v11' stroke='%234b0f1e' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10l12-6 12 6v13l-12 6-12-6z" fill="var(--sun)"/><path d="M4 10l12 6 12-6M16 16v13" stroke="var(--wine)" stroke-width="2" fill="none"/></svg>كل ما يخص الجملة</a>
+    <a class="tel" href="tel:+213667781547"><span>اتصل بنا</span> <b dir="ltr">0667 78 15 47</b></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>كل ما يخص الجملة</h1>
+        <p>اختر السلعة، حدّد الكمية، وأرسل طلبك مباشرة إلى البائع. التوصيل إلى كل الولايات.</p>
+        <div class="acts">
+          <a class="btn" href="#posts">تصفّح السلع</a>
+          <a class="btn line" href="https://www.facebook.com/kl.ma.ykhs.aljmlt.2025" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+        </div>
+      </div>
+      <svg class="stack" viewBox="0 0 520 440" aria-hidden="true">
+        <defs><g id="box">
+          <path d="M0 45L90 0l90 45-90 45z" fill="#ffd36b"/><path d="M0 45l90 45v100L0 145z" fill="#f2a900"/><path d="M180 45L90 90v100l90-45z" fill="#c67f00"/>
+          <path d="M36 27l90 45v34l18-9V63L54 18z" fill="#fff3d3"/>
+        </g></defs>
+        <ellipse cx="260" cy="385" rx="250" ry="48" fill="#380914"/>
+        <use href="#box" x="170" y="145"/><use href="#box" x="70" y="195"/><use href="#box" x="270" y="195"/><use href="#box" x="170" y="245"/>
+        <use href="#box" x="170" y="42"/><use href="#box" x="70" y="92"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="wrap">
+      <div class="bar">
+        <h2>السلع المعروضة</h2>
+        <label class="search" id="searchBox" hidden><span class="sr">ابحث في السلع</span><input id="q" type="search" placeholder="ابحث في السلع"></label>
+      </div>
+      <details class="notice"><summary>تنبيه مهم قبل الطلب: العربون للزبائن الجدد</summary><p>السلام عليكم خاوتي..
+ليكن في علم زبائننا الكرام وخصوصا لي راح يتعاملو معايا لأول مرة :
+لقد توقفنا عن البيع &quot;شد مد&quot; ولن يتم إرسال السلع إلا بدفع عربون مسبقا بقيمة 200 ألف وهذا لي راح يتعامل معنا لأول مرة .
+أما بالنسبة للمتعاملين والزبائن القدامى فسيكون إرسال السلع و البيع عادي بدون عربون..
+شكرا لتفهمكم 🤝 .</p></details>
+      <div id="admin" hidden>
+        <p><b>وضع الإدارة.</b> <span id="status"></span></p>
+        <div class="acts">
+          <label class="btn">إضافة عدة صور دفعة واحدة<input id="bulk" class="sr" type="file" accept="image/*" multiple></label>
+          <button class="btn dark" id="export" type="button">تنزيل ملف النشر</button>
+          <a class="btn ghost" href="#posts">خروج</a>
+        </div>
+      </div>
+      <p id="empty" hidden></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="ship">
+    <div class="wrap">
+      <svg viewBox="0 0 240 130" aria-hidden="true"><path d="M8 14h140v84H8z" fill="#4b0f1e"/><path d="M154 40h40l34 32v26h-74z" fill="#6b1a2d"/><path d="M166 50h24l22 22h-46z" fill="#ffe3a3"/><path d="M50 40l28-13 28 13v32L78 85 50 72z" fill="#ffb81c"/><path d="M50 40l28 13 28-13M78 53v32" stroke="#4b0f1e" stroke-width="4" fill="none"/><g fill="#241318" stroke="#ffb81c" stroke-width="5"><circle cx="52" cy="102" r="19"/><circle cx="188" cy="102" r="19"/></g></svg>
+      <div><h2>التوصيل إلى كل الولايات</h2><p>نرسل طلبك أينما كنت مع شركة التوصيل <b>كازي تور</b>.</p></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>كيف تطلب؟</h2>
+      <ol>
+        <li><h3>اختر السلعة</h3><p>اقرأ الوصف واضغط «اشترِ الآن».</p></li>
+        <li><h3>اكتب الكمية والولاية</h3><p>املأ اسمك ورقم هاتفك في استمارة قصيرة.</p></li>
+        <li><h3>أرسل الطلب</h3><p>تُفتح رسالة واتساب جاهزة، أو اتصل بنا مباشرة.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>كل ما يخص الجملة</strong><a class="big" dir="ltr" href="tel:+213667781547">0667 78 15 47</a></div>
+    <nav><a href="https://wa.me/213667781547" target="_blank" rel="noopener">واتساب</a><a href="https://www.facebook.com/kl.ma.ykhs.aljmlt.2025" target="_blank" rel="noopener">فيسبوك</a><a href="#admin">إدارة المنشورات</a></nav>
+  </div>
+</footer>
+
+<dialog id="buy" aria-labelledby="buyT">
+  <form id="buyF">
+    <button class="x" type="button" data-close aria-label="إغلاق">×</button>
+    <h2 id="buyT">اشترِ الآن</h2>
+    <p class="item" id="buyItem"></p>
+    <label>الاسم الكامل<input name="name" required autocomplete="name"></label>
+    <label>رقم الهاتف<input name="phone" type="tel" dir="ltr" required pattern="[+0-9 ]{9,17}" title="اكتب رقم هاتف صحيح" autocomplete="tel"></label>
+    <div class="two">
+      <label>الولاية<input name="wilaya" list="wilayas" required autocomplete="off" placeholder="اكتب أو اختر"></label>
+      <label>الكمية<input name="qty" type="number" min="1" value="1" required></label>
+    </div>
+    <datalist id="wilayas"><option value="أدرار"><option value="الشلف"><option value="الأغواط"><option value="أم البواقي"><option value="باتنة"><option value="بجاية"><option value="بسكرة"><option value="بشار"><option value="البليدة"><option value="البويرة"><option value="تمنراست"><option value="تبسة"><option value="تلمسان"><option value="تيارت"><option value="تيزي وزو"><option value="الجزائر"><option value="الجلفة"><option value="جيجل"><option value="سطيف"><option value="سعيدة"><option value="سكيكدة"><option value="سيدي بلعباس"><option value="عنابة"><option value="قالمة"><option value="قسنطينة"><option value="المدية"><option value="مستغانم"><option value="المسيلة"><option value="معسكر"><option value="ورقلة"><option value="وهران"><option value="البيض"><option value="إليزي"><option value="برج بوعريريج"><option value="بومرداس"><option value="الطارف"><option value="تندوف"><option value="تيسمسيلت"><option value="الوادي"><option value="خنشلة"><option value="سوق أهراس"><option value="تيبازة"><option value="ميلة"><option value="عين الدفلى"><option value="النعامة"><option value="عين تموشنت"><option value="غرداية"><option value="غليزان"><option value="تيميمون"><option value="برج باجي مختار"><option value="أولاد جلال"><option value="بني عباس"><option value="عين صالح"><option value="عين قزام"><option value="تقرت"><option value="جانت"><option value="المغير"><option value="المنيعة"><option value="أفلو"><option value="بريكة"><option value="قصر الشلالة"><option value="مسعد"><option value="عين وسارة"><option value="بوسعادة"><option value="الأبيض سيدي الشيخ"><option value="القنطرة"><option value="بئر العاتر"><option value="قصر البخاري"><option value="العريشة"></datalist>
+    <p class="via">التوصيل مع شركة كازي تور إلى كل الولايات.</p>
+    <label>ملاحظة (اختياري)<textarea name="note" rows="2"></textarea></label>
+    <button class="btn">أرسل الطلب عبر واتساب</button>
+    <a class="btn ghost" href="tel:+213667781547">أو اتصل: <span dir="ltr">0667 78 15 47</span></a>
+  </form>
+</dialog>
+
+<dialog id="edit" aria-labelledby="editT">
+  <form id="editF">
+    <button class="x" type="button" data-close aria-label="إغلاق">×</button>
+    <h2 id="editT">منشور جديد</h2>
+    <label class="drop"><img id="prev" alt="" hidden><span id="dropT">اختر صورة المنشور</span><input class="sr" name="file" type="file" accept="image/*"></label>
+    <label>العنوان<input name="title" maxlength="90"></label>
+    <label>الوصف<textarea name="desc" rows="6" required placeholder="الصق وصف المنشور من فيسبوك هنا"></textarea></label>
+    <label>السعر (اختياري)<input name="price" placeholder="مثال: 1200 دج للقطعة"></label>
+    <p class="err" id="editErr" role="alert"></p>
+    <button class="btn">حفظ المنشور</button>
+  </form>
+</dialog>
+<script src="posts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
