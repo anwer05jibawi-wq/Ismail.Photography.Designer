@@ -180,7 +180,7 @@ $('export').onclick = () => {
 };
 $('buyF').onsubmit = e => {
   e.preventDefault(); const f = new FormData(e.target);
-  const msg = ['السلام عليكم، أريد شراء:', nameOf(buying), buying.price && 'السعر: ' + buying.price, 'الكمية: ' + f.get('qty'), 'الاسم: ' + f.get('name'), 'الهاتف: ' + f.get('phone'), 'الولاية: ' + f.get('wilaya'), 'التوصيل: كازي تور', f.get('note') && 'ملاحظة: ' + f.get('note')].filter(Boolean).join('\n');
+  const msg = ['السلام عليكم، أريد شراء:', nameOf(buying), buying.price && 'السعر: ' + buying.price, 'الكمية: ' + f.get('qty'), 'الاسم: ' + f.get('name'), 'الهاتف: ' + f.get('phone'), 'الولاية: ' + f.get('wilaya'), 'التوصيل: كازي تور', 'أعلم أن العربون يُدفع مسبقًا قبل إرسال السلعة.', f.get('note') && 'ملاحظة: ' + f.get('note')].filter(Boolean).join('\n');
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   $('buy').close();
 };

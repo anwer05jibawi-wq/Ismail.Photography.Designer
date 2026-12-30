@@ -65,6 +65,7 @@ textarea{resize:vertical;display:block}
 .ship .wrap{display:flex;align-items:center;gap:clamp(20px,5vw,64px)}
 .ship svg{width:clamp(110px,20vw,230px);flex:none}
 .ship p{margin-top:6px;font-size:clamp(17px,1.8vw,21px)}
+.dep{padding:12px 14px;border-radius:8px;background:#ffe9bd;font-size:15px}
 .via{color:var(--dim);font-size:15px}
 .how{background:#fff}
 .how ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}
