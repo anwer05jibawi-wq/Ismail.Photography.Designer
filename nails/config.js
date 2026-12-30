@@ -1,8 +1,10 @@
 // معلومات التواصل. غيّرها هنا فقط فتتغيّر في كل الموقع.
 window.CONTACT = {
   // رقم الهاتف بصيغة دولية بدون + (مثال: 213550123456). ما دام فارغًا تُرسل الطلبات عبر ماسنجر.
-  phone: '',
+  phone: '213674751227',
   facebookName: 'Basmała Beauŧÿ Nails',
   facebookId: '61576732957821',
-  instagram: 'BasmalaBeautyNails'
+  instagramName: 'Basmala Beauty Nails',
+  // اسم المستخدم في إنستغرام بدون @. ما دام فارغًا يظهر الاسم بدون رابط.
+  instagram: ''
 };

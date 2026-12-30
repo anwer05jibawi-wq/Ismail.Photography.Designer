@@ -43,20 +43,6 @@ function videoSrc(v) {
   return urls.get(v);
 }
 
-// رسم بطاقة الأظافر: art = [لون الظفر، ألوان الأطراف، لون المبرد]
-const NAIL = 'M0 9Q0 0 9 0T18 9V34Q18 38 14 38H4Q0 38 0 34Z';
-function drawing(art) {
-  if (art === 'hand') return $('artHand').innerHTML;
-  if (art === 'lash') return $('artLash').innerHTML;
-  const safe = v => /^#[0-9a-f]{3,8}$/i.test(v) ? v : '#ee7f7c', [base, tips, file] = art;
-  let nails = '';
-  for (let i = 0; i < 10; i++) {
-    const x = 38 + (i % 5) * 23, y = 118 + (i > 4) * 50, tip = tips.length && tips[i % tips.length];
-    nails += `<g transform="translate(${x} ${y})"><path d="${NAIL}" fill="${safe(base)}"/>${tip ? `<path d="M0 30Q9 23 18 30V34Q18 38 14 38H4Q0 38 0 34Z" fill="${safe(tip)}"/>` : ''}<path d="M4.5 9V24" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></g>`;
-  }
-  return `<svg viewBox="0 0 220 260" aria-hidden="true"><path d="M14 246V104a96 90 0 0 1 192 0v142a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6Z" fill="#fff"/><g fill="none" stroke="#2b1418" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 50C92 30 78 38 82 48s18 8 28 2c10 6 24 8 28-2s-10-18-28 2Z"/><path d="M108 52q-4 18-14 30M112 52q4 18 14 30"/></g>${nails}<rect x="162" y="112" width="18" height="100" rx="9" fill="${safe(file)}"/><path d="M60 230h100" stroke="#2b1418" stroke-width="2" opacity=".2" stroke-linecap="round"/></svg>`;
-}
-
 function card(p, admin) {
   const c = el('article', 'card');
   if (p.video) {
@@ -64,8 +50,6 @@ function card(p, admin) {
     v.setAttribute('aria-label', 'فيديو: ' + nameOf(p)); c.append(v);
   } else if (p.img) {
     const i = el('img'); i.src = p.img; i.alt = nameOf(p); i.loading = 'lazy'; c.append(i);
-  } else if (p.art) {
-    const a = el('div', 'art'); a.innerHTML = drawing(p.art); a.append(el('span', '', 'رسم توضيحي')); c.append(a);
   } else c.append(el('div', 'noimg', 'بدون صورة'));
   const b = el('div', 'in');
   b.append(el('h3', '', nameOf(p)));
@@ -218,16 +202,16 @@ $('buy').onclose = () => { $('buyF').hidden = false; $('sent').hidden = true; };
 // معلومات التواصل من config.js
 const local = C.phone.replace(/^213/, '0').replace(/(\d{2})(?=\d)/g, '$1 ');
 const href = {phone: 'tel:+' + C.phone, whatsapp: 'https://wa.me/' + C.phone, facebook: 'https://www.facebook.com/profile.php?id=' + C.facebookId, messenger: 'https://m.me/' + C.facebookId, instagram: `https://www.instagram.com/${C.instagram}/`};
-const label = {phone: local, facebook: C.facebookName, instagram: '@' + C.instagram};
+const label = {phone: local, facebook: C.facebookName, instagram: C.instagramName};
 for (const a of document.querySelectorAll('[data-c]')) {
   const k = a.dataset.c;
-  a.href = href[k];
-  (a.closest('li') || a).hidden = k === 'instagram' ? !C.instagram : k === 'phone' || k === 'whatsapp' ? !C.phone : false;
-  if (k !== 'phone') { a.target = '_blank'; a.rel = 'noopener'; }
+  if (k === 'instagram' && !C.instagram) a.removeAttribute('href');
+  else a.href = href[k];
+  (a.closest('li') || a).hidden = (k === 'phone' || k === 'whatsapp') && !C.phone;
+  if (k !== 'phone' && a.href) { a.target = '_blank'; a.rel = 'noopener'; }
   const b = a.querySelector('b'); if (b) b.textContent = label[k];
 }
 $('send').textContent = C.phone ? 'أرسلي الطلب عبر واتساب' : 'جهّزي الطلب لماسنجر';
-$('heroArt').innerHTML = [2, 0, 1].map(i => drawing([['#ee7f7c', [], '#f3b3b0'], ['#f08f8a', ['#ffd24d', '#5b9be0'], '#a6dc6b'], ['#e2925a', [], '#b9a2e6']][i])).join('');
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 $('q').oninput = render;
 addEventListener('hashchange', () => { render(); if (isAdmin()) $('admin').scrollIntoView(); });

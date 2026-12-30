@@ -36,9 +36,6 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(46px,7.6vw,104px);line-height:1.25}
 .hero p{margin:18px 0 28px;font-size:clamp(17px,1.6vw,20px);max-width:26em}
-.fan{position:relative;aspect-ratio:1/.92;margin-bottom:-7%}
-.fan svg{position:absolute;width:56%;left:22%;bottom:0;transform-origin:50% 110%;filter:drop-shadow(0 10px 18px #8a294440)}
-.fan svg:nth-child(1){transform:rotate(-19deg)}.fan svg:nth-child(2){transform:rotate(19deg)}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
 .search{flex:0 1 340px}
 input,textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #a8989c;border-radius:8px;background:#fff;color:var(--ink);font:400 16px/1.6 Alexandria,Tahoma,sans-serif}
@@ -68,9 +65,6 @@ textarea{resize:vertical;display:block}
 .add:hover{background:#fff;border-color:var(--wine)}
 
 .card{border-radius:22px}.card h3{line-height:1.45}
-.art{position:relative;aspect-ratio:1;background:var(--pale);display:grid;place-items:center;overflow:hidden}
-.art svg{height:84%;width:auto}
-.art span{position:absolute;inset-block-end:10px;inset-inline-start:14px;font-size:13px;color:var(--dim)}
 .contact{background:var(--pale)}
 .contact ul{list-style:none;margin:28px 0 32px;padding:0}
 .contact li{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:16px;min-height:76px;border-top:1px solid #e5bfbb}
@@ -94,11 +88,15 @@ dialog label{font-weight:600;font-size:15px}
 dialog{position:fixed}#sent{display:grid;gap:14px;padding:24px}.x{z-index:1}
 :focus-visible,label:focus-within:has(.sr){outline-color:#c23a62}
 @media(max-width:760px){
-  .hero .wrap{grid-template-columns:1fr}.fan{width:min(400px,100%);margin-inline:auto}
+  .hero .wrap{grid-template-columns:1fr}.shots{margin-inline:auto}
   .logo span{display:none}.search{flex-basis:100%}
   .contact li{grid-template-columns:84px 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-.card>img,.card>video,.noimg,.art{aspect-ratio:5/4}
-.contact li b{font-weight:600}
+/* الصور المتاحة من فيسبوك بحجم 206 بكسل، لذلك تُعرض صغيرة لتبقى واضحة */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:16px;justify-content:center;padding-bottom:clamp(36px,5vw,64px)}
+.shots img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:999px 999px 18px 18px;border:6px solid #fff}
+.shots img:nth-child(even){transform:translateY(26px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.contact li b{font-weight:600}.contact li a:not([href]){text-decoration:none}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border-radius:16px}.in{padding:12px}.in h3{font-size:16px}.in .btn{padding-inline:8px}}
