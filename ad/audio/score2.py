@@ -1,5 +1,5 @@
 """Hard, fast original score for the short cut. Uses the instruments defined in score.py -> mix2.wav"""
-import os; D=os.path.dirname(os.path.abspath(__file__)); os.environ["CUES"]=f"{D}/../cues2.json"
+import os; NV=os.environ.get("VOICE",""); SFX_="_"+NV if NV else ""; D=os.path.dirname(os.path.abspath(__file__)); os.environ["CUES"]=f"{D}/../cues2.json"
 src=open(f"{D}/score.py").read(); exec(src[:src.index("# ---- harmony")]); mixsrc=src[src.index('f="loudnorm'):]
 def glass(d=1.4,n=46):
     o=np.zeros((int((d+.4)*SR),2))
@@ -36,6 +36,6 @@ Wh("f3"); I("f3",.8); [add(C["f3"]+i*B,boom(.4,62),.7) for i in range(4)]; [add(
 Wh("f4",.7); I("f4",.8); [add(C["f4"]+i*B/2,whoosh(.24,300,5600),.62) for i in range(8)]; add(C["logo"]-.5,riser(.5),.45)
 I("logo",1.35); add(C["logo"],boom(2.6,30),.8); add(C["logo"],metal(587),.28); add(C["logo"]+.05,shimmer(1.8),.6); I("offer2",.5); I("offer3",.95); add(C["offer3"],metal(440),.25); Wh("call",.5); I("call",.6); add(C["call"]+.05,shimmer(1),.45)
 mu.add(DUR-1.4,pad([nt(38),nt(50),nt(57),nt(62)],.6,1600,.01,.7),.5); dr.add(DUR-1.4,impact(),.7)
-vo,_=sf.read(f"{D}/vo2.wav"); vo=vo[:N]; e=np.sqrt(np.convolve((vo**2).mean(1),np.ones(2400)/2400,'same')); d=1-.55*np.clip(e/.07,0,1); d=np.convolve(d,np.hanning(3600)/np.hanning(3600).sum(),'same')[:,None]
-mb=np.tanh((verb(mu.b,.12)+dr.b)*1.0)*d; fb=np.tanh(verb(fx.b,.12)*.85)*(.6+.4*d); mix=vo*1.05+mb*.55+fb*.5; k=int(.35*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]; mix=flt(mix,28,'high'); mix=np.tanh(mix*1.1); sf.write(f"{D}/_raw.wav",mix/np.abs(mix).max()*.9,SR,subtype="FLOAT")
-exec(mixsrc.replace("/mix.wav","/mix2.wav"))
+vo,_=sf.read(f"{D}/vo2{SFX_}.wav"); vo=vo[:N]; e=np.sqrt(np.convolve((vo**2).mean(1),np.ones(2400)/2400,'same')); d=1-.55*np.clip(e/.07,0,1); d=np.convolve(d,np.hanning(3600)/np.hanning(3600).sum(),'same')[:,None]
+mb=np.tanh((verb(mu.b,.12)+dr.b)*1.0)*d; fb=np.tanh(verb(fx.b,.12)*.85)*(.6+.4*d); mix=vo*1.05+mb*.55+fb*.5; k=int(.35*SR); mix[-k:]*=np.linspace(1,0,k)[:,None]; mix=flt(mix,28,'high'); mix=np.tanh(mix*1.1); sf.write(f"{D}/_raw{SFX_}.wav",mix/np.abs(mix).max()*.9,SR,subtype="FLOAT")
+exec(mixsrc.replace("/mix.wav",f"/mix2{SFX_}.wav").replace("/_raw.wav",f"/_raw{SFX_}.wav"))
