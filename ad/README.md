@@ -25,5 +25,5 @@
 
 ## النسخة القصيرة السريعة (17.6 ثانية)
 - المشاهد في `film2.js`، الصور والهاتف في `config2.json`، التوقيت في `cues2.json`.
-- الصوت: `python audio/cues2.py && python audio/score2.py` ينتج `audio/mix2.wav`.
-- الإخراج: `node render.mjs --film 2 --w 2160 --workers 4 --crf 17 --out out/short_4k_v.mp4` ثم دمج `audio/mix2.wav` بواسطة ffmpeg.
+- الصوت المعتمد هو رقم 2: `VOICE=2 python audio/cues2.py && VOICE=2 python audio/score2.py` ينتج `audio/mix2_2.wav` (وهو نفسه `audio/mix2.wav`). بقية الأصوات في `audio/voices.json`.
+- الإخراج: `node render.mjs --film 2 --w 1080 --workers 4 --crf 17 --out out/short_v.mp4` ثم دمج `audio/mix2.wav` بواسطة ffmpeg.
