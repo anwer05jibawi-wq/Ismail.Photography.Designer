@@ -22,3 +22,8 @@
 - التعليق: نموذج Habibi-TTS للهجة الجزائرية (Apache 2.0) بصوت اصطناعي مرجعي من Supertonic 3 (OpenRAIL). اسم العلامة بالإنجليزية من Supertonic 3.
 - الصور: مولّدة بالذكاء الاصطناعي بنموذج LCM Dreamshaper v7 (MIT).
 - الخطوط: Alexandria و Montserrat (SIL OFL).
+
+## النسخة القصيرة السريعة (17.6 ثانية)
+- المشاهد في `film2.js`، الصور والهاتف في `config2.json`، التوقيت في `cues2.json`.
+- الصوت: `python audio/cues2.py && python audio/score2.py` ينتج `audio/mix2.wav`.
+- الإخراج: `node render.mjs --film 2 --w 2160 --workers 4 --crf 17 --out out/short_4k_v.mp4` ثم دمج `audio/mix2.wav` بواسطة ffmpeg.

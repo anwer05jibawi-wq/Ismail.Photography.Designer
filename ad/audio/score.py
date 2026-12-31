@@ -1,7 +1,7 @@
 """Original score + sound design, synthesised from scratch and locked to cues.json -> music.wav, sfx.wav, mix.wav"""
 import json,os,subprocess,re,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
-D=os.path.dirname(os.path.abspath(__file__)); J=json.load(open(f"{D}/../cues.json")); C=J["c"]; B=J["beat"]; DUR=J["dur"]; SR=48000; N=int(DUR*SR); R=np.random.default_rng(7)
+D=os.path.dirname(os.path.abspath(__file__)); J=json.load(open(os.environ.get("CUES",f"{D}/../cues.json"))); C=J["c"]; B=J["beat"]; DUR=J["dur"]; SR=48000; N=int(DUR*SR); R=np.random.default_rng(7)
 tt=lambda d:np.arange(int(d*SR))/SR
 def flt(x,f,k='low',o=2): f=np.clip(np.array(f)/(SR/2),1e-4,.99); return sosfilt(butter(o,f,k,output='sos'),x,axis=0)
 class Bus:

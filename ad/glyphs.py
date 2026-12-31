@@ -5,7 +5,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 W=[("ismail","Ismail","Montserrat-Italic",900),("pd","Photography Designer","Montserrat-Italic",800),
 ("price","3000","Alexandria",900),("dz","دج","Alexandria",900),("offer1","عرض","Alexandria",900),("offer2","خاص","Alexandria",900),
-("n1","1","Alexandria",900),("n2","2","Alexandria",900),("n3","3","Alexandria",900),("shop","محلّك","Alexandria",800),("prod","منتجك","Alexandria",800)]
+("n1","1","Alexandria",900),("n2","2","Alexandria",900),("n3","3","Alexandria",900),("n300","300","Alexandria",900),("alf","ألف","Alexandria",900),("n03","03","Alexandria",900),("shop","محلّك","Alexandria",800),("prod","منتجك","Alexandria",800)]
 out={}; cache={}
 for key,txt,fam,w in W:
     if (fam,w) not in cache:

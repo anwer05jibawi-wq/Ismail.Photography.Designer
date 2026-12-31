@@ -1,0 +1,15 @@
+{
+  "_help": "Short cut: same idea as config.json",
+  "phone": "0698 57 53 95",
+  "heroProduct": null,
+  "eye": "assets/eye_b.webp",
+  "showcase": [
+    "assets/burger_b.webp",
+    "assets/bag_b.webp",
+    "assets/drink_b.webp",
+    "assets/watch_b.webp",
+    "assets/ice_b.webp",
+    "assets/perfume_b.webp",
+    "assets/car_b.webp"
+  ]
+}
