@@ -1,0 +1,10 @@
+{
+  "name": "ismail-ad",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.mjs --w 540 --crf 20 --out out/preview_v.mp4 && ffmpeg -y -i out/preview_v.mp4 -i audio/mix.wav -c:v copy -c:a aac -b:a 256k -shortest out/preview.mp4",
+    "build": "node render.mjs --w 2160 --out out/video_4k.mp4 && ffmpeg -y -i out/video_4k.mp4 -i audio/mix.wav -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart out/final_4k.mp4"
+  },
+  "dependencies": { "three": "0.170.0" }
+}

@@ -1,0 +1,24 @@
+{
+  "_help": "Replace the images in assets/ (or point these paths at your client's files), edit the texts, then run: npm run build",
+  "brandLatin": "Ismail Photography Designer",
+  "phone": "0698 57 53 95",
+  "tiktok": "@ismail_elkhedim",
+  "heroProduct": null,
+  "_heroProduct": "optional transparent PNG of a real product, e.g. assets/client.png. It replaces the 3D perfume bottle everywhere",
+  "eye": "assets/eye.webp",
+  "grade": "assets/car.webp",
+  "dissolve": "assets/cream.webp",
+  "showcase": [
+    "assets/watch.webp",
+    "assets/burger.webp",
+    "assets/perfume.webp",
+    "assets/car.webp",
+    "assets/coffee.webp"
+  ],
+  "store": [
+    "assets/perfume.webp",
+    "assets/watch.webp",
+    "assets/bag.webp",
+    "assets/coffee.webp"
+  ]
+}
